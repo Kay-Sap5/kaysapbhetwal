@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wildfire Prediction Form</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+            color: #212529;
+        }
+        .container {
+            max-width: 800px;
+        }
+        /* Custom styles to hide number input arrows */
+        input[type="number"],
+        input[type="text"] {
+            -moz-appearance: textfield;
+        }
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8 min-h-screen flex items-center justify-center">
+    <div class="container mx-auto p-6 bg-white rounded-3xl shadow-2xl border border-gray-200 overflow-hidden">
+        <header class="text-center mb-10">
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-[#58a6ff] mb-2">Wildfire Prediction</h1>
+            <p class="text-lg text-gray-600">Enter the environmental data to predict the Forest Fire Weather Index (FWI).</p>
+        </header>
+
+        <!-- The form now uses standard HTML submission -->
+        <form action="{{url_for('predict_data')}}" class="grid grid-cols-1 sm:grid-cols-2 gap-6" method="post">
+
+            <!-- Temperature -->
+            <div class="space-y-2">
+                <label for="temperature" class="block text-sm font-medium text-gray-700">Temperature ($^\circ$C)</label>
+                <input type="number" name="temperature" placeholder="e.g., 25.5" step="0.1" required
+                       class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#58a6ff] transition-colors duration-200">
+            </div>
+
+            <!-- RH -->
+            <div class="space-y-2">
+                <label for="rh" class="block text-sm font-medium text-gray-700">Relative Humidity (%)</label>
+                <input type="number" name="rh" placeholder="e.g., 70" required
+                       class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#58a6ff] transition-colors duration-200">
+            </div>
+
+            <!-- Ws -->
+            <div class="space-y-2">
+                <label for="ws" class="block text-sm font-medium text-gray-700">Wind Speed (km/h)</label>
+                <input type="number" name="ws" placeholder="e.g., 15" required
+                       class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#58a6ff] transition-colors duration-200">
+            </div>
+
+            <!-- Rain -->
+            <div class="space-y-2">
+                <label for="rain" class="block text-sm font-medium text-gray-700">Rain (mm)</label>
+                <input type="number" name="rain" placeholder="e.g., 0" step="0.1" required
+                       class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#58a6ff] transition-colors duration-200">
+            </div>
+
+            <!-- FFMC -->
+            <div class="space-y-2">
+                <label for="ffmc" class="block text-sm font-medium text-gray-700">Fine Fuel Moisture Code</label>
+                <input type="number" name="ffmc" placeholder="e.g., 85" step="0.1" required
+                       class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#58a6ff] transition-colors duration-200">
+            </div>
+
+            <!-- DMC -->
+            <div class="space-y-2">
+                <label for="dmc" class="block text-sm font-medium text-gray-700">Duff Moisture Code</label>
+                <input type="number" name="dmc" placeholder="e.g., 12.5" step="0.1" required
+                       class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#58a6ff] transition-colors duration-200">
+            </div>
+
+            <!-- ISI -->
+            <div class="space-y-2">
+                <label for="isi" class="block text-sm font-medium text-gray-700">Initial Spread Index</label>
+                <input type="number" name="isi" placeholder="e.g., 6.2" step="0.1" required
+                       class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#58a6ff] transition-colors duration-200">
+            </div>
+            
+            <!-- Classes -->
+            <div class="space-y-2">
+                <label for="classes" class="block text-sm font-medium text-gray-700">Classes (yes/no)</label>
+                <input type="text" name="classes" placeholder="e.g., yes (1) or no (0)" required
+                       class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#58a6ff] transition-colors duration-200">
+            </div>
+
+            <!-- Region -->
+            <div class="space-y-2 col-span-1 sm:col-span-2">
+                <label for="region" class="block text-sm font-medium text-gray-700">Region</label>
+                <input type="text" name="region" placeholder="e.g., Bejaia (1 or 0)" required
+                       class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#58a6ff] transition-colors duration-200">
+            </div>
+            
+            <div class="col-span-1 sm:col-span-2 mt-4 text-center">
+                <button type="submit" class="w-full sm:w-auto px-8 py-3 font-semibold rounded-xl text-white bg-gradient-to-r from-[#58a6ff] to-[#4c75e2] hover:from-[#4c75e2] hover:to-[#58a6ff] transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-[#58a6ff] focus:ring-offset-2 focus:ring-offset-white">
+                    Predict FWI
+                </button>
+            </div>
+        </form>
+
+        <!-- The result will now be rendered by the backend -->
+        <div class="mt-10 p-6 bg-gray-100 rounded-2xl shadow-inner border border-gray-300 text-center">
+            <p class="text-xl font-medium text-gray-600 mb-2">Predicted Forest Fire Weather Index (FWI)</p>
+            <p class="text-5xl font-bold text-green-600">{{results}}</p>
+        </div>
+    </div>
+</body>
+</html>
